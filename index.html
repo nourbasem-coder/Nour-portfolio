@@ -45,7 +45,9 @@ const P=[
 overview:'A team equity research project on Arabian Cement Company (ARCC).',
 method:'<ul><li>Income statement, balance sheet and cash flow analysis</li><li>Profitability, liquidity and leverage ratios</li><li>Operating performance trends</li></ul><p class="m">The financial statement analysis was written in Arabic.</p>'},
 {id:'cira-education',name:'CIRA Education',kind:'Equity Research & Financial Analysis',team:'Two-person project',overview:'Equity research and financial analysis on CIRA Education, completed with a fellow student.'},
-{id:'orascom',name:'Orascom Development',kind:'Financial Analysis & Valuation',team:'Collaborative project',overview:'A collaborative financial analysis and valuation of Orascom Development.'}];
+{id:'orascom',name:'Orascom Development',kind:'Financial Modeling & Valuation',team:'Collaborative project',overview:'A collaborative financial analysis, modeling and valuation of Orascom Development.'},
+{id:'orwe',name:'Oriental Weavers (ORWE)',kind:'Financial Modeling & Valuation',team:'Research project',overview:'Financial analysis, modeling and valuation of Oriental Weavers.'},
+{id:'cib',name:'Commercial International Bank (CIB)',kind:'Financial Modeling & Valuation',team:'Research project',overview:'Financial analysis, modeling and valuation of Commercial International Bank.'}];
 const CERTS=[['Financial Modeling & Valuation Analyst (FMVA®)','Corporate Finance Institute (CFI) · October 2026','cert/fmva.jpg'],['Artificial Intelligence Finance Professional (AIFP)','Corporate Finance Institute (CFI) · November 2026','cert/aifp.jpg']];
 
 const I=k=>(window.IMG||{})[k]||k;
@@ -88,7 +90,7 @@ report:doc('Research report','r',[...Array(26)].map((_,i)=>i+1),'cira')});
 const S=[['overview','Project overview'],['objective','Objective'],['role','My role and contribution'],['method','Methodology'],['analysis','Financial analysis and charts'],['valuation','Valuation results'],['findings','Key findings'],['report','Report and presentation']];
 const sec=(t,b)=>`<section><div class="w"><h2>${t}</h2>${b}</div></section>`;
 const grid=a=>`<div class="g">${a.map(x=>`<div class="c"><h3>${x[0]}</h3><div class="m">${x[1]}</div></div>`).join('')}</div>`;
-const cards=()=>grid(P.map(p=>[`<a href="#${p.id}">${p.name}</a>`,`${p.kind}<br>${p.team}`]))+'<h3 style="text-align:center;margin-top:44px">More research</h3>'+ST([['Oriental Weavers (ORWE)','Equity research'],['Commercial International Bank (CIB)','Financial analysis']]);
+const cards=()=>grid(P.map(p=>[`<a href="#${p.id}">${p.name}</a>`,`${p.kind}<br>${p.team}`]));
 const cv='<a class="btn fill" href="#cv">View CV</a><a class="btn" data-dl href="cv/Nour_Basem_CV.pdf" download="Nour_Basem_CV.pdf">Download My CV</a>';
 const certSec=()=>sec('Professional Certifications',`<div class="g">${CERTS.map(([t,i,img])=>`<div class="c cert"><small>Certification</small><h3>${t}</h3><div class="m">${i}</div>${img?`<img src="${I(img)}" alt="${t} certificate">`:'<p class="m"><br>Certificate copy to be added</p>'}</div>`).join('')}</div>`);
 const V={cv:cvView,
