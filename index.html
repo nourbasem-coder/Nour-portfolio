@@ -38,9 +38,16 @@ dialog:has(img){max-width:900px}dialog img{width:100%;margin:12px 0}
 #pg{position:fixed;top:0;left:0;height:3px;width:0;background:#8ab4e8;z-index:20}.tick{background:var(--n1);color:#c9d2e0;overflow:hidden;white-space:nowrap;font-size:.74rem;letter-spacing:.14em;border-bottom:1px solid #34456a;padding:9px 0}#tk{display:inline-block;animation:tk 45s linear infinite}#tk span{margin-right:60px}#tk .by{color:#6fd49a;font-weight:700}@keyframes tk{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){#tk{animation:none}}
 .stats{background:var(--n2);color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center;padding:34px 26px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}.stats b{display:block;font:500 2.8rem "Cormorant Garamond",serif;letter-spacing:0}
 .hero h1 span{display:inline-block;animation:up .8s both;animation-delay:var(--d)}.xt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:0 0 26px}.xt input{width:min(100%,280px);accent-color:var(--acc)}.xo{text-align:center;margin:10px 0 30px}.xo b{display:block;font:500 3.4rem "Cormorant Garamond",serif}.ff{position:relative;max-width:760px;margin:0 auto}.ff .l{font-size:.85rem;margin-top:14px}.tr{position:relative;height:20px;background:#ffffff26;margin-top:4px}.tr i{position:absolute;left:var(--l);width:0;height:100%;background:var(--acc);transition:width 1.3s}.fbar.on .tr i{width:var(--w)}.pl{position:absolute;top:0;bottom:0;width:2px;background:#e5534b}
+html{scroll-behavior:smooth}.tick{padding:11px 0;letter-spacing:.34em;text-transform:uppercase;font-size:.66rem;color:#aab4c6}#tk{animation-duration:70s}#tk span{margin-right:0}#tk span:after{content:"◆";margin:0 46px;font-size:.6em;color:var(--silver)}
+.pj{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.pj .c{padding:20px 18px}.pj h3{font-size:1.05rem}.pj .m{font-size:.8rem;line-height:1.5}.pj .c:after{font-size:.56rem;margin-top:10px}
+section{padding:104px 0}h2{font-size:1.7rem;letter-spacing:.2em;text-transform:uppercase}h2:after{margin:20px auto 44px}
+.c{border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--line);padding:34px}.c:hover{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--silver),0 18px 34px #0913292e}
+.hero{padding:120px 0}.hero .w{border:1px solid #ffffff30;outline:1px solid #ffffff14;outline-offset:8px;padding:72px 28px;max-width:960px}.hero h1{letter-spacing:.14em;text-transform:uppercase}
+.btn{letter-spacing:.26em;padding:14px 32px;font-size:.68rem}
+.stats>div+div{border-left:1px solid #ffffff26}.fm{width:54px;height:54px;border:1px solid var(--silver);border-radius:50%;margin:0 auto 18px;font:500 1.1rem/54px "Cormorant Garamond",serif;color:#fff;letter-spacing:.08em}footer{padding:60px 0}
 </style></head><body>
 <div id="pg"></div><nav><div class="w" id="nav"></div></nav><div class="tick"><div id="tk"></div></div><main id="app"></main>
-<footer><div class="w">Alexandria, Egypt · <a href="mailto:nour.basem.official@gmail.com">nour.basem.official@gmail.com</a> · <a href="tel:+201285194197">01285194197</a> · <a href="https://www.linkedin.com/in/nour-basem-6248102b1" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+<footer><div class="w"><div class="fm">NB</div>Alexandria, Egypt · <a href="mailto:nour.basem.official@gmail.com">nour.basem.official@gmail.com</a> · <a href="tel:+201285194197">01285194197</a> · <a href="https://www.linkedin.com/in/nour-basem-6248102b1" target="_blank" rel="noopener">LinkedIn</a></div></footer>
 <script>
 // EDIT CONTENT HERE. To fill a project section, add e.g. findings:'<p>…</p>'
 const P=[
@@ -93,7 +100,8 @@ report:doc('Research report','r',[...Array(26)].map((_,i)=>i+1),'cira')});
 const S=[['overview','Project overview'],['objective','Objective'],['role','My role and contribution'],['method','Methodology'],['analysis','Financial analysis and charts'],['valuation','Valuation results'],['findings','Key findings'],['report','Report and presentation']];
 const sec=(t,b)=>`<section><div class="w"><h2>${t}</h2>${b}</div></section>`;
 const grid=a=>`<div class="g">${a.map(x=>`<div class="c"><h3>${x[0]}</h3><div class="m">${x[1]}</div></div>`).join('')}</div>`;
-const cards=()=>grid(P.map(p=>[`<a href="#${p.id}">${p.name}</a>`,`${p.kind}<br>${p.team}`]));
+const PJ=a=>grid(a).replace('class="g"','class="g pj"');
+const cards=()=>PJ(P.map(p=>[`<a href="#${p.id}">${p.name}</a>`,`${p.kind}<br>${p.team}`]));
 const cv='<a class="btn fill" href="#cv">View CV</a><a class="btn" data-dl href="cv/Nour_Basem_CV.pdf" download="Nour_Basem_CV.pdf">Download My CV</a>';
 const certSec=()=>sec('Professional Certifications',`<div class="g">${CERTS.map(([t,i,img])=>`<div class="c cert"><small>Certification</small><h3>${t}</h3><div class="m">${i}</div>${img?`<img src="${I(img)}" alt="${t} certificate">`:'<p class="m"><br>Certificate copy to be added</p>'}</div>`).join('')}</div>`);
 const V={cv:cvView,
@@ -150,7 +158,7 @@ b.querySelectorAll('.fbar').forEach(e=>setTimeout(()=>e.classList.add('on'),60))
 const upX=()=>{const v=VX[XK],i=+document.getElementById('sw').value,j=+document.getElementById('sg').value,t=v.t[i][j];document.getElementById('lw').textContent=v.w[i];document.getElementById('lg').textContent=v.g[j];document.getElementById('xv').textContent='EGP '+t.toFixed(2);const u=(t/v.px-1)*100;document.getElementById('xu').textContent=(u>=0?'+':'')+u.toFixed(0)+'% vs market price EGP '+v.px};
 const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ioc.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};RM()?e.target.textContent=n:requestAnimationFrame(f)}),{threshold:.5});
-const tkItems=[['ARCC','EGP 77.80','+70.2%'],['CIRA','EGP 64.75','+77%']].map(([n,p,u])=>`<span>${n} &nbsp;<b class="by">BUY</b>&nbsp; TP ${p} &nbsp;▲ ${u}</span>`).join('')+'<span>Equity research projects · not investment advice</span>';
+const tkItems=['FMVA®','AIFP™','Equity Research','Financial Modeling','DCF Valuation','Comparable Company Analysis','Power BI','Advanced Excel','Business Development','Alexandria, Egypt'].map(t=>`<span>${t}</span>`).join('');
 document.getElementById('tk').innerHTML=tkItems+tkItems;
 const initX=()=>{drawX();app.querySelectorAll('.cnt').forEach(e=>ioc.observe(e));const h=app.querySelector('.hero h1');if(h&&h.textContent==='Nour Basem'&&!RM())h.innerHTML=[...'Nour Basem'].map((c,i)=>`<span style="--d:${i*.07}s">${c===' '?'&nbsp;':c}</span>`).join('')};
 const show0=show;show=function(){show0();initX()};
